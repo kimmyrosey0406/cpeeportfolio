@@ -236,6 +236,7 @@
         <button type="button" class="filter" data-filter="achievements">Achievements</button>
         <button type="button" class="filter" data-filter="life">Student Life</button>
         <button type="button" class="filter" data-filter="science">Science</button>
+        <button type="button" class="filter" data-filter="designs">Designs</button>
         <button type="button" class="filter" data-filter="videos">Video Projects</button>
       </div>
     </div>
@@ -274,6 +275,19 @@
         <h3>What does it mean to be a digital citizen? How can you observe social, ethical, and legal responsibilities in using technology tools and resources?</h3>
         <p>Being a digital citizen means using technology and the internet responsibly, respectfully, and safely. As a future teacher, I can practice this by respecting others online, protecting personal information, avoiding cyberbullying, checking information before sharing, and giving proper credit to original creators. I should also avoid plagiarism and respect copyright laws. I believe that being a responsible digital citizen is important because teachers must set a good example and guide students in using technology ethically and safely.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 5. THANK YOU ==================== -->
+<section id="thanks" class="block">
+  <div class="wrap">
+    <div class="card thanks">
+      <p class="eyebrow">Section 05 // Closing</p>
+      <h2>Thank You for Visiting!</h2>
+      <p>Thank you for taking the time to explore my E-Portfolio. This website represents my learning experiences, achievements, and reflections throughout my journey as a future educator.</p>
+      <p>Through this portfolio, I have realized that teaching is a continuous process of learning, adapting, and improving. I hope to apply the knowledge and skills I have gained to create meaningful and engaging learning experiences for my future students.</p>
+      <blockquote>“A good teacher does not stop learning because learning is a lifelong journey.”</blockquote>
     </div>
   </div>
 </section>
@@ -319,7 +333,7 @@
 <!-- ==================== JAVASCRIPT ==================== -->
 <script>
 // ---------- 1. DATA ----------
-// Photos live in the images/ folder. Video items use Google Drive file IDs.
+// Photos and designs sit next to this file. Video items use Google Drive file IDs.
 const drive = id => ({ embed: `https://drive.google.com/file/d/${id}/preview`, link: `https://drive.google.com/file/d/${id}/view?usp=sharing` });
 
 const items = [
@@ -373,6 +387,34 @@ const items = [
     images: ['Frog1','Frog2','Frog3']
   },
   {
+    id: 'vinum', category: 'designs', label: 'Design',
+    title: 'Vinum Wine-Making Brochure', course: 'Organic Chemistry', date: '',
+    description: 'A brochure I designed for our wine-making project in Organic Chemistry, presenting our product and the science behind how it is made.',
+    objective: 'Shows how I can turn a laboratory topic into a clear, attractive material that others can easily understand.',
+    images: ['VinumBrochure1.png','VinumBrochure2.png']
+  },
+  {
+    id: 'learner', category: 'designs', label: 'Design',
+    title: 'Learner-Centered Teaching Poster', course: 'CPE 104', date: '',
+    description: 'An informative poster about learner-centered teaching, created for CPE 104.',
+    objective: 'Shows my understanding of learner-centered teaching and how visual design can make a teaching concept easier to remember.',
+    images: ['LearnerCentered.png']
+  },
+  {
+    id: 'genealogy', category: 'designs', label: 'Design',
+    title: 'Genealogy Designs', course: 'HIS003', date: '',
+    description: 'A set of genealogy designs I created for HIS003, organizing family and historical connections in a clear visual format.',
+    objective: 'Shows my ability to organize information visually and present history in a creative way.',
+    pdf: 'Genealogy.pdf', big: 'HIS003'
+  },
+  {
+    id: 'cover', category: 'designs', label: 'Design',
+    title: 'Coverpage for Written Reports', course: 'BIO 022', date: '',
+    description: 'A coverpage I designed for the compilation of our written reports in BIO 022.',
+    objective: 'Shows attention to presentation and organization in academic work.',
+    images: ['CoverpageBio.png']
+  },
+  {
     id: 'v104', category: 'videos', label: 'Video Project',
     title: 'CPE 104 Video Output', course: 'CPE 104', date: '',
     description: 'My video project and output for CPE 104.',
@@ -395,7 +437,7 @@ const items = [
   }
 ];
 
-const imgPath = name => `${name}.jpg`;
+const imgPath = name => /\.[a-z0-9]+$/i.test(name) ? name : `${name}.jpg`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // ---------- 2. RENDER CARDS ----------
@@ -404,9 +446,9 @@ const grid = document.getElementById('grid');
 function render(filter = 'all') {
   const list = filter === 'all' ? items : items.filter(i => i.category === filter);
   grid.innerHTML = list.map(i => {
-    const count = i.images ? `${i.images.length} photo${i.images.length > 1 ? 's' : ''}` : 'Video';
-    const thumb = i.video
-      ? `<div class="thumb video"><span class="big">${esc(i.big)}</span><span class="cat">${esc(i.label)}</span><span class="play">▶ PLAY</span></div>`
+    const count = i.images ? `${i.images.length} ${i.images.length > 1 ? 'images' : 'image'}` : (i.pdf ? 'PDF' : 'Video');
+    const thumb = (i.video || i.pdf)
+      ? `<div class="thumb video"><span class="big">${esc(i.big)}</span><span class="cat">${esc(i.label)}</span><span class="play">${i.pdf ? 'PDF' : '▶ PLAY'}</span></div>`
       : `<div class="thumb" data-file="${esc(imgPath(i.images[0]))}">
            <img src="${esc(imgPath(i.images[0]))}" alt="${esc(i.title)}" loading="lazy" onerror="this.style.display='none'">
            <span class="cat">${esc(i.label)}</span>
@@ -450,6 +492,10 @@ let lastTrigger = null;
 function showPhoto(item, index) {
   const src = imgPath(item.images[index]);
   stage.innerHTML = `<img src="${esc(src)}" alt="${esc(item.title)} — photo ${index + 1}">`;
+  if (item.category === 'designs') {            // let people open the design at full size
+    const l = document.getElementById('mLink');
+    l.href = src; l.textContent = 'Open Full Image ↗'; l.classList.remove('hidden');
+  }
   thumbs.querySelectorAll('button').forEach((b, n) => b.classList.toggle('on', n === index));
 }
 
@@ -470,13 +516,20 @@ function openModal(id) {
     stage.innerHTML = `<iframe src="${esc(item.video.embed)}" title="${esc(item.title)}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
     thumbs.innerHTML = '';
     link.href = item.video.link;
+    link.textContent = 'Open on Google Drive ↗';
+    link.classList.remove('hidden');
+  } else if (item.pdf) {
+    stage.innerHTML = `<iframe src="${esc(item.pdf)}" title="${esc(item.title)}"></iframe>`;
+    thumbs.innerHTML = '';
+    link.href = item.pdf;
+    link.textContent = 'Open Full PDF ↗';
     link.classList.remove('hidden');
   } else {
     thumbs.innerHTML = item.images.map((n, k) =>
       `<button type="button" aria-label="Photo ${k + 1}"><img src="${esc(imgPath(n))}" alt="" onerror="this.style.visibility='hidden'"></button>`).join('');
     thumbs.querySelectorAll('button').forEach((b, k) => b.addEventListener('click', () => showPhoto(item, k)));
-    showPhoto(item, 0);
     link.classList.add('hidden');
+    showPhoto(item, 0);
   }
 
   modal.classList.add('open');

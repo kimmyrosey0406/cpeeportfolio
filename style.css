@@ -314,6 +314,16 @@ section.hero { border-top: 0; padding-top: clamp(2.5rem, 6vw, 5rem); }
 .callout { margin-top: 1.5rem; padding: 1rem 1.2rem; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); font-size: .92rem; color: var(--deep); }
 .callout b { display: block; font-family: var(--mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--magenta); margin-bottom: .3rem; }
 
+/* ---------- Thank you ---------- */
+.thanks { text-align: center; padding: clamp(2rem, 6vw, 4rem) clamp(1.4rem, 6vw, 4rem); position: relative; overflow: hidden;
+  background: linear-gradient(145deg, #fff, var(--panel)); }
+.thanks::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: linear-gradient(90deg, var(--hot), var(--magenta)); }
+.thanks h2 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); font-weight: 800; letter-spacing: -.02em; margin: .4rem 0 1.2rem;
+  background: linear-gradient(120deg, var(--deep), var(--hot)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.thanks p { max-width: 44rem; margin: 0 auto 1rem; color: var(--ink-soft); }
+.thanks blockquote { margin: 1.8rem auto 0; max-width: 36rem; padding: 1.1rem 1.4rem; border-radius: 16px; background: var(--card);
+  border: 1px solid var(--line); border-left: 4px solid var(--hot); font-style: italic; font-size: 1.05rem; color: var(--deep); }
+
 /* ---------- Footer ---------- */
 .site-footer { margin-top: 2.5rem; border-top: 1px solid var(--line); background: rgba(255, 255, 255, .6); }
 .site-footer .wrap { padding-top: 2.2rem; padding-bottom: 2.2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; }
