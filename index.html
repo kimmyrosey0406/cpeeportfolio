@@ -157,8 +157,8 @@
     <div class="about-grid">
 
       <div class="card profile">
-        <div class="portrait" data-file="images/Portrait.jpg">
-          <img src="images/Portrait.jpg" alt="Portrait of Kimrose S. Achivar" onerror="this.style.display='none'">
+        <div class="portrait" data-file="Portrait.jpg">
+          <img src="Portrait.jpg" alt="Portrait of Kimrose S. Achivar" onerror="this.style.display='none'">
           <span class="tag">PORTRAIT</span>
         </div>
         <div class="profile-body">
@@ -395,7 +395,7 @@ const items = [
   }
 ];
 
-const imgPath = name => `images/${name}.jpg`;
+const imgPath = name => `${name}.jpg`;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // ---------- 2. RENDER CARDS ----------
